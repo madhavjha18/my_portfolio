@@ -98,7 +98,7 @@ export default function ContactFooter() {
           </div>
 
           <div className="font-mono-code text-xs text-zinc-500">
-            © 2026 {PROFILE.name} · Built with React, GSAP &amp; Lenis
+            {PROFILE.name} · Built with React, GSAP &amp; Lenis
           </div>
         </div>
       </div>

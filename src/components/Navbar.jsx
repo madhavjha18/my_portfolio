@@ -212,7 +212,7 @@ export default function Navbar({ onOpenPalette, lenis, route = "/", onNavigate }
               <Command className="h-3.5 w-3.5 text-[#d4ff33]" />
               <span>Command Palette</span>
             </button>
-            <span className="font-mono-code text-xs text-zinc-500">Madhav Jha · 2026</span>
+            <span className="font-mono-code text-xs text-zinc-500">Madhav Jha · Delhi-NCR</span>
           </div>
         </div>
       )}
