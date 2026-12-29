@@ -72,14 +72,14 @@ export default function CustomCursor() {
         aria-hidden="true"
         className={`pointer-events-none fixed left-0 top-0 z-[89] flex items-center justify-center rounded-full border transition-all duration-200 ease-out ${
           label
-            ? "h-16 w-16 border-[#d4ff33] bg-[#d4ff33] text-[#060608] shadow-[0_0_30px_rgba(212,255,51,0.35)]"
+            ? "h-7 px-3 border-[#d4ff33] bg-[#d4ff33] text-[#060608] shadow-[0_0_20px_rgba(212,255,51,0.3)]"
             : hovering
-            ? "h-11 w-11 border-[#d4ff33]/70 bg-[#d4ff33]/10"
-            : "h-8 w-8 border-white/25 bg-transparent"
+            ? "h-9 w-9 border-[#d4ff33]/75 bg-[#d4ff33]/10"
+            : "h-7 w-7 border-white/25 bg-transparent"
         }`}
       >
         {label && (
-          <span className="font-mono-code text-[10px] font-semibold uppercase tracking-widest">
+          <span className="font-mono-code text-[9px] font-bold uppercase tracking-widest leading-none">
             {label}
           </span>
         )}
