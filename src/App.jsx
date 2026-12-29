@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -22,6 +22,8 @@ export default function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [route, setRoute] = useState(() => window.location.pathname || "/");
   const [lenis, setLenis] = useState(null);
+  const homeScrollRef = useRef(0);
+  const pendingScrollTargetRef = useRef(null);
 
   useEffect(() => {
     const onPop = () => setRoute(window.location.pathname || "/");
@@ -30,17 +32,41 @@ export default function App() {
   }, []);
 
   const navigate = (path, scrollTarget) => {
+    if (route === "/" && path !== "/") {
+      homeScrollRef.current = window.scrollY;
+    }
+    pendingScrollTargetRef.current = scrollTarget || null;
     if (path !== route) {
       window.history.pushState({}, "", path);
       setRoute(path);
-    }
-    if (scrollTarget) {
-      setTimeout(() => {
-        if (lenis) lenis.scrollTo(scrollTarget, { offset: -72, duration: 1.1 });
-        else document.querySelector(scrollTarget)?.scrollIntoView({ behavior: "smooth" });
-      }, 60);
+    } else if (scrollTarget) {
+      if (lenis) lenis.scrollTo(scrollTarget, { offset: -72, duration: 1.1 });
+      else document.querySelector(scrollTarget)?.scrollIntoView({ behavior: "smooth" });
     }
   };
+
+  useEffect(() => {
+    if (route !== "/") return;
+    const target = pendingScrollTargetRef.current;
+    pendingScrollTargetRef.current = null;
+
+    if (target) {
+      setTimeout(() => {
+        if (lenis) lenis.scrollTo(target, { offset: -72, duration: 1.1 });
+        else document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+      return;
+    }
+
+    const savedY = homeScrollRef.current;
+    if (savedY > 0) {
+      requestAnimationFrame(() => {
+        if (lenis) lenis.scrollTo(savedY, { immediate: true });
+        else window.scrollTo({ top: savedY, behavior: "instant" });
+        ScrollTrigger.refresh();
+      });
+    }
+  }, [route, lenis]);
 
   const projectMatch = route.match(/^\/projects\/([^/]+)\/?$/);
   const activeProjectId = projectMatch ? projectMatch[1] : null;
