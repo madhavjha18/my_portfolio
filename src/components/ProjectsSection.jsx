@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, Code2, Layers } from "lucide-react";
 import { PROFILE } from "../data/profile";
 import ProjectPreview from "./ProjectPreview";
+import ScrambleText from "./ScrambleText";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -170,7 +171,7 @@ export default function ProjectsSection({ onSelectProject }) {
                   )}
                   <span className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.04] px-3 py-1.5 font-mono-code text-[11px] text-white transition-colors group-hover:border-[#d4ff33] group-hover:bg-[#d4ff33] group-hover:text-[#060608]">
                     <Layers className="h-3.5 w-3.5" />
-                    <span>View Page</span>
+                    <ScrambleText text="View Page" className="whitespace-nowrap" />
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </span>
                 </div>
