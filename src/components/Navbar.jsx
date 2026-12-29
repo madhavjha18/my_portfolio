@@ -97,12 +97,12 @@ export default function Navbar({ onOpenPalette, lenis, route = "/", onNavigate }
           <nav className="hidden lg:flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] px-2 py-1 backdrop-blur-md">
             {NAV_ITEMS.map((item) => {
               const active = activeId === item.href;
-              return (
+              const link = (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={(e) => handleNav(e, item.href)}
-                  className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
+                  className={`inline-block whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
                     active
                       ? "bg-[#d4ff33] font-semibold text-[#060608]"
                       : "text-zinc-300 hover:bg-white/10 hover:text-white"
@@ -116,6 +116,13 @@ export default function Navbar({ onOpenPalette, lenis, route = "/", onNavigate }
                   </span>
                 </a>
               );
+              return active ? (
+                <Magnetic key={item.href} strength={0.32}>
+                  {link}
+                </Magnetic>
+              ) : (
+                link
+              );
             })}
           </nav>
 
@@ -123,6 +130,7 @@ export default function Navbar({ onOpenPalette, lenis, route = "/", onNavigate }
             <button
               type="button"
               onClick={onOpenPalette}
+              data-cursor="CMD"
               className="hidden sm:inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3 py-1.5 font-mono-code text-xs text-zinc-300 transition-all hover:border-[#d4ff33]/50 hover:text-white"
             >
               <Command className="h-3.5 w-3.5 text-[#d4ff33]" />
@@ -133,6 +141,7 @@ export default function Navbar({ onOpenPalette, lenis, route = "/", onNavigate }
               <a
                 href="#contact"
                 onClick={(e) => handleNav(e, "#contact")}
+                data-cursor="HIRE"
                 className="whitespace-nowrap inline-flex items-center gap-1.5 rounded-full bg-[#d4ff33] px-4 py-1.5 text-xs font-semibold text-[#060608] transition-transform hover:scale-[1.03]"
               >
                 <span>Let’s Talk</span>
