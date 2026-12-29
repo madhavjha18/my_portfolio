@@ -1,20 +1,25 @@
-# Portfolio
+# Madhav Jha — Portfolio
 
-Static (no-build) portfolio site with animations, transitions, and a command palette.
+Awwwards-inspired interactive portfolio built with **React**, **Vite**, **Tailwind CSS**, **GSAP (ScrollTrigger)**, and **Lenis** smooth scrolling.
 
-## Run locally
+## Features
+- **Cinematic Preloader & Curtain Reveal**: `000 → 100%` counter with clip-path wipe transition.
+- **Interactive Ambient Canvas**: Cursor-reactive aurora gradient + constellation particle field.
+- **Custom Magnetic Cursor**: Lerped ring + contextual pill labels (`VIEW`, `NODE`, `SIM`, `COPY`, `OPEN`).
+- **Live LangGraph Architecture Visualizer**: Interactive simulation of the Autonomous Multi-Agent DBA Tool (Read-Only Analyst, Query Optimizer, Schema Admin + HITL Gate, PII Redaction).
+- **3D Tilt Project Cards & Case Study Modal**: Detailed engineering breakdown and links.
+- **Command Palette (`Cmd/Ctrl + K`)**: Quick navigation, social links, and one-click copy.
 
-From the repo root:
+## Development
 
 ```bash
-cd portfolio
-python3 -m http.server 5173
+npm install
+npm run dev
 ```
 
-Open `http://localhost:5173`.
+## Production Build
 
-## Customize
-
-- Edit profile data in `profile.js`
-- Optional: add a resume PDF at `assets/resume.pdf` and link it from the header/hero
-
+```bash
+npm run build
+npm run preview
+```
