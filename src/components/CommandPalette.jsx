@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Search, ArrowUpRight, Copy, Compass } from "lucide-react";
 import { PROFILE } from "../data/profile";
 
-export default function CommandPalette({ open, onClose, lenis }) {
+export default function CommandPalette({ open, onClose, lenis, route = "/", onNavigate }) {
   const [query, setQuery] = useState("");
 
   useEffect(() => {
@@ -27,6 +27,11 @@ export default function CommandPalette({ open, onClose, lenis }) {
     { label: "Go to Stack & Skills", type: "scroll", target: "#skills" },
     { label: "Go to DSA & Education", type: "scroll", target: "#achievements" },
     { label: "Go to Contact", type: "scroll", target: "#contact" },
+    ...PROFILE.projects.map((p) => ({
+      label: `Open Project: ${p.shortTitle} (/projects/${p.id})`,
+      type: "route",
+      path: `/projects/${p.id}`,
+    })),
     { label: `Copy Email (${PROFILE.email})`, type: "copy", value: PROFILE.email },
     { label: `Copy Phone (${PROFILE.phone})`, type: "copy", value: PROFILE.phone },
     { label: "Open GitHub Profile", type: "url", value: PROFILE.links.github },
@@ -41,7 +46,13 @@ export default function CommandPalette({ open, onClose, lenis }) {
   const runAction = async (a) => {
     onClose(false);
     setQuery("");
-    if (a.type === "scroll") {
+    if (a.type === "route" && onNavigate) {
+      onNavigate(a.path);
+    } else if (a.type === "scroll") {
+      if (route !== "/" && onNavigate) {
+        onNavigate("/", a.target);
+        return;
+      }
       if (lenis) lenis.scrollTo(a.target, { offset: -72, duration: 1.1 });
       else document.querySelector(a.target)?.scrollIntoView({ behavior: "smooth" });
     } else if (a.type === "copy") {

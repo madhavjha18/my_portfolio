@@ -84,6 +84,29 @@ export const PROFILE = {
         },
       ],
       hasArchitectureDiagram: true,
+      deepDive: {
+        overview:
+          "Enterprise databases require strict safety guarantees before an LLM can touch production data. This system separates intent classification from execution using a LangGraph supervisor that routes requests to isolated, loop-capped subgraphs.",
+        sections: [
+          {
+            heading: "Privilege Separation Matrix",
+            items: [
+              "SQL Analyst Subgraph: Read-only SELECT execution enforced via keyword blocking.",
+              "Query Optimizer Subgraph: EXPLAIN plan inspection & index recommendations without data mutation.",
+              "Schema Admin Subgraph: Isolated DDL execution gated behind mandatory Human-in-the-Loop (HITL) approval.",
+              "Permanent Blocklist: DROP DATABASE and TRUNCATE statements are unconditionally rejected.",
+            ],
+          },
+          {
+            heading: "UI & Terminal Experience",
+            items: [
+              "Multi-turn conversational CLI/interface backed by typed shared graph state.",
+              "Real-time regex PII redaction masking emails, phone numbers, and card patterns before external Groq API calls.",
+              "Automatic error-driven SQL self-correction that feeds failed queries back to the agent without hardcoded retries.",
+            ],
+          },
+        ],
+      },
     },
     {
       id: "mern-task-system",
@@ -117,6 +140,28 @@ export const PROFILE = {
           desc: "Designed responsive dashboards for task creation, status tracking, activity logs, and deadline monitoring, backed by REST API endpoints for CRUD operations and user management.",
         },
       ],
+      deepDive: {
+        overview:
+          "Built for teams needing clear accountability without bloat. The application pairs a responsive React + Tailwind dashboard with a stateless JWT-authenticated Express REST API and MongoDB Atlas persistence.",
+        sections: [
+          {
+            heading: "Role-Based Access Control (RBAC)",
+            items: [
+              "Admin Role: Create/assign tasks, manage user accounts, monitor global deadline & activity logs.",
+              "User Role: View assigned tasks, update completion status, and track personal deadlines.",
+              "Protected Routes: Both frontend React Router guards and backend Express JWT middleware verify token signatures and roles.",
+            ],
+          },
+          {
+            heading: "UI & Dashboard Layout",
+            items: [
+              "Overview cards displaying active, pending, and overdue task counts at a glance.",
+              "Status tracking columns with instant optimistic UI updates and activity audit trails.",
+              "Responsive sidebar & mobile-friendly action sheets styled with Tailwind CSS.",
+            ],
+          },
+        ],
+      },
     },
     {
       id: "blackjack-oop",
@@ -149,6 +194,31 @@ export const PROFILE = {
           desc: "Applied Object-Oriented Programming concepts and modular code organization to maximize readability and maintainability.",
         },
       ],
+      deepDive: {
+        overview:
+          "A clean Python Object-Oriented implementation of classic Blackjack (21), engineered around predictable state transitions, input validation, and dynamic Ace valuation.",
+        playableBlackjack: true,
+        sections: [
+          {
+            heading: "Official Game Rules Implemented",
+            items: [
+              "Objective: Reach a hand total as close to 21 as possible without going over (Bust).",
+              "Card Values: Number cards (2–10) = face value; Face cards (J, Q, K) = 10; Ace (A) = 11 or automatically adjusts to 1 if 11 would cause a bust.",
+              "Initial Deal: Both player and dealer receive 2 cards; one dealer card remains hidden until the player stands.",
+              "Player Actions: Hit (draw another card) or Stand (end turn and let the dealer play).",
+              "Dealer Logic: Dealer must hit until reaching a total of 17 or higher, then compare hands for Win / Loss / Push.",
+            ],
+          },
+          {
+            heading: "UI & Gameplay Flow",
+            items: [
+              "Structured CLI prompts showing current hand, live score, and dealer's visible up-card.",
+              "Input validation preventing invalid commands or crashes mid-round.",
+              "Modular functions & OOP classes separating Deck shuffling, Hand scoring, and Game loop state.",
+            ],
+          },
+        ],
+      },
     },
     {
       id: "frontend-mentor",
@@ -179,6 +249,20 @@ export const PROFILE = {
           desc: "Built interactive states, keyboard-accessible controls, and fluid mobile-to-desktop breakpoints.",
         },
       ],
+      deepDive: {
+        overview:
+          "A curated collection of frontend engineering challenges focused on translating Figma/design specs into pixel-accurate, accessible, and responsive web interfaces.",
+        sections: [
+          {
+            heading: "UI & Layout Craft",
+            items: [
+              "CSS Grid & Flexbox architectures that adapt seamlessly from 375px mobile to 1440px+ desktop.",
+              "Semantic HTML5 landmarks, keyboard-focusable controls, and high-contrast interactive states.",
+              "Deployed continuously to Vercel for instant live previewing.",
+            ],
+          },
+        ],
+      },
     },
   ],
 

@@ -156,7 +156,7 @@ export default function ProjectsSection({ onSelectProject }) {
                   )}
                   <span className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.04] px-3 py-1.5 font-mono-code text-[11px] text-white transition-colors group-hover:border-[#d4ff33] group-hover:bg-[#d4ff33] group-hover:text-[#060608]">
                     <Layers className="h-3.5 w-3.5" />
-                    <span>Case Study</span>
+                    <span>View Page</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </span>
                 </div>

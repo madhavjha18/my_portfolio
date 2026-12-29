@@ -11,7 +11,7 @@ const NAV_ITEMS = [
   { label: "Contact", href: "#contact" },
 ];
 
-export default function Navbar({ onOpenPalette, lenis }) {
+export default function Navbar({ onOpenPalette, lenis, route = "/", onNavigate }) {
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
   const [activeId, setActiveId] = useState("#hero");
@@ -53,6 +53,10 @@ export default function Navbar({ onOpenPalette, lenis }) {
   const handleNav = (e, href) => {
     e.preventDefault();
     setMobileOpen(false);
+    if (route !== "/" && onNavigate) {
+      onNavigate("/", href);
+      return;
+    }
     if (lenis) {
       lenis.scrollTo(href, { offset: -72, duration: 1.2 });
     } else {

@@ -13,15 +13,37 @@ import SkillsBento from "./components/SkillsBento";
 import AchievementsEducation from "./components/AchievementsEducation";
 import ContactFooter from "./components/ContactFooter";
 import CommandPalette from "./components/CommandPalette";
-import ProjectModal from "./components/ProjectModal";
+import ProjectDetailPage from "./components/ProjectDetailPage";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
   const [ready, setReady] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [activeProject, setActiveProject] = useState(null);
+  const [route, setRoute] = useState(() => window.location.pathname || "/");
   const [lenis, setLenis] = useState(null);
+
+  useEffect(() => {
+    const onPop = () => setRoute(window.location.pathname || "/");
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  const navigate = (path, scrollTarget) => {
+    if (path !== route) {
+      window.history.pushState({}, "", path);
+      setRoute(path);
+    }
+    if (scrollTarget) {
+      setTimeout(() => {
+        if (lenis) lenis.scrollTo(scrollTarget, { offset: -72, duration: 1.1 });
+        else document.querySelector(scrollTarget)?.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+    }
+  };
+
+  const projectMatch = route.match(/^\/projects\/([^/]+)\/?$/);
+  const activeProjectId = projectMatch ? projectMatch[1] : null;
 
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -52,22 +74,25 @@ export default function App() {
       <AmbientCanvas />
       <div className="grain-overlay" aria-hidden="true" />
 
-      <Navbar onOpenPalette={() => setPaletteOpen(true)} lenis={lenis} />
+      <Navbar onOpenPalette={() => setPaletteOpen(true)} lenis={lenis} route={route} onNavigate={navigate} />
 
-      <main className="relative z-10">
-        <Hero ready={ready} lenis={lenis} />
-        <LangGraphShowcase />
-        <ProjectsSection onSelectProject={setActiveProject} />
-        <SkillsBento />
-        <AchievementsEducation />
-      </main>
+      {activeProjectId ? (
+        <ProjectDetailPage projectId={activeProjectId} onNavigate={navigate} />
+      ) : (
+        <main className="relative z-10">
+          <Hero ready={ready} lenis={lenis} />
+          <LangGraphShowcase />
+          <ProjectsSection onSelectProject={(p) => navigate(`/projects/${p.id}`)} />
+          <SkillsBento />
+          <AchievementsEducation />
+        </main>
+      )}
 
       <div className="relative z-10">
         <ContactFooter />
       </div>
 
-      <CommandPalette open={paletteOpen} onClose={setPaletteOpen} lenis={lenis} />
-      <ProjectModal project={activeProject} onClose={() => setActiveProject(null)} />
+      <CommandPalette open={paletteOpen} onClose={setPaletteOpen} lenis={lenis} route={route} onNavigate={navigate} />
     </div>
   );
 }
