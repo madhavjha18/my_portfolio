@@ -79,7 +79,7 @@ export default function CustomCursor() {
         }`}
       >
         {label && (
-          <span className="font-mono-code text-[8px] font-bold uppercase tracking-wider leading-none">
+          <span className="font-mono-code text-[10px] font-bold uppercase tracking-wider leading-none">
             {label}
           </span>
         )}
