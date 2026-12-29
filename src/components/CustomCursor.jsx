@@ -15,18 +15,13 @@ export default function CustomCursor() {
     setEnabled(true);
     document.body.classList.add("custom-cursor-active");
 
-    const pos = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+    const pos = { x: window.innerWidth / 2, y: window.innerHeight / 2, active: false };
     const ring = { x: pos.x, y: pos.y };
     let rafId = 0;
 
-    const onMove = (e) => {
-      pos.x = e.clientX;
-      pos.y = e.clientY;
-      if (dotRef.current) {
-        dotRef.current.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -50%)`;
-      }
-
-      const target = e.target?.closest?.("[data-cursor], a, button");
+    const updateTargetAt = (x, y) => {
+      const el = document.elementFromPoint(x, y);
+      const target = el?.closest?.("[data-cursor], a, button");
       if (target) {
         const customLabel = target.getAttribute("data-cursor");
         setHovering(true);
@@ -35,6 +30,21 @@ export default function CustomCursor() {
         setHovering(false);
         setLabel("");
       }
+    };
+
+    const onMove = (e) => {
+      pos.x = e.clientX;
+      pos.y = e.clientY;
+      pos.active = true;
+      if (dotRef.current) {
+        dotRef.current.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -50%)`;
+      }
+      updateTargetAt(pos.x, pos.y);
+    };
+
+    const onScroll = () => {
+      if (!pos.active) return;
+      updateTargetAt(pos.x, pos.y);
     };
 
     const tick = () => {
@@ -47,11 +57,13 @@ export default function CustomCursor() {
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     rafId = requestAnimationFrame(tick);
 
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("scroll", onScroll);
       document.body.classList.remove("custom-cursor-active");
     };
   }, []);
