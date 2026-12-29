@@ -80,7 +80,7 @@
   position: relative;
   background: rgba(12, 13, 18, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: border-color 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: border-color 0.35s ease;
 }
 
 .spotlight-card::before {

@@ -4,7 +4,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, Code2, Layers } from "lucide-react";
 import { PROFILE } from "../data/profile";
 import ProjectPreview from "./ProjectPreview";
-import ScrambleText from "./ScrambleText";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -40,14 +39,29 @@ export default function ProjectsSection({ onSelectProject }) {
     const y = e.clientY - r.top;
     card.style.setProperty("--mouse-x", `${x}px`);
     card.style.setProperty("--mouse-y", `${y}px`);
-    const rx = ((y - r.height / 2) / r.height) * -5;
-    const ry = ((x - r.width / 2) / r.width) * 5;
-    card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+    const rx = ((y - r.height / 2) / r.height) * -4.5;
+    const ry = ((x - r.width / 2) / r.width) * 4.5;
+    gsap.to(card, {
+      rotateX: rx,
+      rotateY: ry,
+      y: -4,
+      transformPerspective: 1000,
+      duration: 0.4,
+      ease: "power2.out",
+      overwrite: "auto",
+    });
   };
 
   const handleCardLeave = (e) => {
-    e.currentTarget.style.transform =
-      "perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)";
+    gsap.to(e.currentTarget, {
+      rotateX: 0,
+      rotateY: 0,
+      y: 0,
+      transformPerspective: 1000,
+      duration: 0.6,
+      ease: "power3.out",
+      overwrite: "auto",
+    });
   };
 
   return (
@@ -100,8 +114,8 @@ export default function ProjectsSection({ onSelectProject }) {
                 </div>
 
                 {/* Title & Summary */}
-                <h3 className="mt-5 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white transition-colors group-hover:text-[#d4ff33]">
-                  <ScrambleText text={p.title} />
+                <h3 className="mt-5 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white transition-colors duration-300 group-hover:text-[#d4ff33]">
+                  {p.title}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-zinc-300">{p.summary}</p>
 
