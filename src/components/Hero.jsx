@@ -109,11 +109,12 @@ export default function Hero({ ready, lenis }) {
         <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7 space-y-7">
             <p className="hero-fade max-w-2xl text-base sm:text-lg leading-relaxed text-zinc-300">
-              I’m <span className="font-semibold text-white">Madhav Jha</span> — a Full-Stack
-              Developer &amp; Agentic AI builder crafting{" "}
-              <span className="text-[#d4ff33]">LangGraph multi-agent systems</span>, secure{" "}
-              <span className="text-[#38bdf8]">MERN applications</span>, and high-craft interactive
-              interfaces backed by <span className="text-white font-medium">800+ DSA solutions</span>.
+              I’m <span className="font-semibold text-white">Madhav Jha</span> — building{" "}
+              <span className="text-[#d4ff33]">autonomous LangGraph AI agents</span> and{" "}
+              <span className="text-[#38bdf8]">full-stack MERN products</span> with clean
+              architecture, sharp motion, and{" "}
+              <span className="text-white font-medium">800+ DSA problems</span> behind the
+              engineering.
             </p>
 
             <div className="hero-fade flex flex-wrap items-center gap-3.5">
