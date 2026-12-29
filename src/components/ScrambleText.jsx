@@ -1,13 +1,16 @@
 import { useRef, useState } from "react";
 
-const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#*";
+const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
 export default function ScrambleText({ text, className = "" }) {
   const [display, setDisplay] = useState(text);
   const rafRef = useRef(null);
+  const runningRef = useRef(false);
 
   const trigger = () => {
+    if (runningRef.current) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    runningRef.current = true;
     let frame = 0;
     const totalFrames = text.length * 2;
     cancelAnimationFrame(rafRef.current);
@@ -31,6 +34,7 @@ export default function ScrambleText({ text, className = "" }) {
         rafRef.current = requestAnimationFrame(step);
       } else {
         setDisplay(text);
+        runningRef.current = false;
       }
     };
 

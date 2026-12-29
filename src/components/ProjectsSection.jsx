@@ -115,8 +115,11 @@ export default function ProjectsSection({ onSelectProject }) {
                 </div>
 
                 {/* Title & Summary */}
-                <h3 className="mt-5 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white transition-colors duration-300 group-hover:text-[#d4ff33]">
-                  {p.title}
+                <h3 className="relative mt-5 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white transition-colors duration-300 group-hover:text-[#d4ff33]">
+                  <span className="invisible block select-none" aria-hidden="true">
+                    {p.title}
+                  </span>
+                  <ScrambleText text={p.title} className="absolute inset-0 block" />
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-zinc-300">{p.summary}</p>
 
